@@ -7,7 +7,6 @@ n = int(input("Enter the number of variables in the system: "))
 A=[]
 print("Enter the augmented matrix: ")
 
-#Beginning of loop to enter marix
 for i in range(n):
     row = list(map(float,input(f"Enter {i+1}th row: ").split()))
     A.append(row)
@@ -15,9 +14,9 @@ A=np.array(A,dtype=float)
 print(f"Augmented matrix is : \n{A}")
 
 for i in range(n):
-    pivot_index  = np.argmax(abs(A[i:n,i]))+i #selection of pivot row 
+    pivot_index  = np.argmax(abs(A[i:n,i]))+i 
     if pivot_index != i:
-        A[[pivot_index,i]] = A[[i,pivot_index]] # interchange pivot row with ith row
+        A[[pivot_index,i]] = A[[i,pivot_index]] 
         
 print(f"Pivotted augmented matrix: \n {A}")
 

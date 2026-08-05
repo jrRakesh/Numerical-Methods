@@ -13,21 +13,17 @@ A = np.array(A)
 print("Augmented Matrix is: ")
 print(A,"\n")
 
-#Matrix initialization
-# L = [[0 for i in range(n)] for j in range(n)] #Lower Triangular matrix
-# U = [[0 for i in range(n)] for j in range(n)] #Upper triangular matrix
 
 L = np.zeros((n,n))
 U = np.zeros((n,n))
 
-#LU Decomposition Main Loop structure
 for i in range(n):
     for j in range(n):
         if i==0:
             U[i][j] = A[i][j] 
         
         if i == j:
-            L[i][j] = 1 #set diagonal of L to 1 (Doolittle method)
+            L[i][j] = 1 
         
         if (i != j and i<j):
             L[i][j] = 0
@@ -53,10 +49,7 @@ for i in range(n):
             
         if (i>=1 and j>=1 and i>j):
             L[i][j] = (A[i][j] - S)/U[j][j]
-    #end of inner J loop
-#end of outer i loop
 
-#Output Decomposed Matrices
 print("The Upper triangular matrix is: ")
 print(U)
 
@@ -64,13 +57,10 @@ print("\nThe Lower triangular matrix is: ")
 print(L)
 
                 
-#Solution Phase
-B = A[:,-1]  #take the last element from every row and stores it in vector B
+B = A[:,-1]  
 
-#Forward substitution
 V = np.linalg.solve(L,B)
 
-#Backward Substitution
 x = np.linalg.solve(U,V)
 
 print("\n The required solution of V is : ")
